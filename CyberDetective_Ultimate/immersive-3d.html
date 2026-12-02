@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#020817"><title>Cyber Detective — 3D Operations</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="immersive-3d.css"><link rel="stylesheet" href="perf.css"></head>
+<body class="immersive-body"><div class="immersive-shell">
+<header class="top immersive-top"><a class="brand" href="index.html" style="text-decoration:none;color:inherit"><span class="shield">⬡</span><div><b>CYBER DETECTIVE</b><small>3D IMMERSIVE OPERATIONS</small></div></a><div class="topstats"><span>CASE <b id="mNum">01 / 08</b></span><span>SCORE <b id="score">0</b></span><span>XP <b id="xp">0</b></span></div><button class="iconbtn" id="soundToggle" title="Toggle game sound">♫ SOUND ON</button><button class="iconbtn" id="pauseBtn" title="Pause game">Ⅱ PAUSE</button><a class="iconbtn back-link home-return" href="index.html" title="Exit 3D and return to home">⌂ HOME</a></header>
+<main class="immersive-main"><section class="viewport" id="viewport"><div id="threeRoot"></div><div class="vignette"></div>
+<div class="game-hud-top"><span class="live-dot"></span><span id="district">BANKING DISTRICT</span><span class="hud-pill" id="objectiveState">MOVE TO THE BEACON</span></div>
+<div class="scene-title"><small>ACTIVE OPERATION</small><b id="sceneMission">THE FAKE BANK ALERT</b><span id="distance">0 m travelled</span></div>
+<div class="hud-bottom"><div><small>OPERATIVE</small><b>DETECTIVE NOVA</b></div><div class="controls-note">WASD / ARROWS MOVE · SHIFT RUN · E INVESTIGATE</div></div>
+<div class="notify" id="notify"><div class="notify-head"><span>✉ INCOMING TRANSMISSION</span><b id="notifyLevel">CASE 01</b></div><h2 id="notifyTitle">Suspicious bank alert</h2><p id="notifyText"></p><div class="notify-url" id="notifyUrl"></div><button class="primary" id="inspectBtn">INVESTIGATE →</button></div>
+<div class="crosshair">+</div><div class="touch-pad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div><button class="primary interact-btn" id="interactBtn">E · INVESTIGATE</button>
+<section class="case-panel" id="casePanel"><div class="case-top"><div><small class="eyebrow">CASE <span id="caseNumber">01</span> / THREAT ANALYSIS</small><h1 id="caseTitle">The Fake Bank Alert</h1></div><span class="difficulty" id="difficulty">EASY</span></div>
+<div class="compact-message"><div class="transmission-tag"><span class="transmission-dot"></span> INCOMING TRANSMISSION <span class="transmission-live">LIVE</span></div><b id="sender"></b><p id="message"></p><code id="url"></code></div>
+<div class="quick-clues" id="clues"></div>
+<div class="decision-head"><div><small class="eyebrow">QUICK DECISION</small><h2>What is it?</h2></div><span>+100 SCORE · +50 XP</span></div>
+<div class="decision-row"><button class="decision safe" data-answer="SAFE"><b>✓ SAFE</b></button><button class="decision suspicious" data-answer="SUSPICIOUS"><b>◉ SUSPICIOUS</b></button><button class="decision scam" data-answer="SCAM"><b>⚠ SCAM</b></button></div>
+<div id="feedback" class="feedback" aria-live="polite">Move to the beacon, then classify the message.</div><div class="case-actions"><button id="backToCity">↗ RETURN TO CITY</button><button class="primary" id="nextBtn" disabled>NEXT CASE →</button></div></section>
+<div class="mission-dock"><div><small>CAMPAIGN</small><b id="progressText">0 / 8 cleared</b></div><div class="progress-track"><i id="progressBar"></i></div><button id="missionsBtn">CASES ▾</button></div><div class="mission-list" id="missionList"></div>
+</section></main>
+<div class="pause-modal" id="pauseModal"><div><small class="eyebrow">SIMULATION PAUSED</small><h2>Take a breather, Detective.</h2><button class="primary" id="resumeBtn">RESUME MISSION</button><button id="resetBtn">RESET CAMPAIGN</button><a href="index.html">BACK TO DASHBOARD</a></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="immersive-3d.js"></script></div></body></html>

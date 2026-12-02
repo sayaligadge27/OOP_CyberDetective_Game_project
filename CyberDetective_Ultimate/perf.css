@@ -1,0 +1,18 @@
+/* ===== PERFORMANCE LAYER (loaded last) =====
+   Removes GPU-heavy effects that caused lag: backdrop blur, filter blur,
+   drop-shadow glows on animated nodes, and always-on decorative animations. */
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+[class*="glass"],.panel,.modal-box,.live-mission-carousel,.native-nav,.top{background-color:rgba(5,14,32,.92)!important}
+.patrol-drone,.hover-vehicle,.agent-presence,.holo-beacon,.world-live-badge{filter:none!important}
+.sky-scan,.ambient-particles,.hover-vehicle,.patrol-drone,.native-hero-art:before,.native-hero-art:after{animation:none!important}
+.ambient-particles,.sky-scan{display:none!important}
+.radar-ring,.hero-shield,.live-card,.native-case,.live-mission-card{animation:none!important}
+/* keep only 2 cheap, transform-only animations */
+.agent-presence img{animation:agentSway 2.4s ease-in-out infinite alternate!important;will-change:transform}
+.holo-beacon{animation:beaconPulse 3s ease-out infinite!important}
+/* hardware-friendly scrolling and paint isolation */
+.live-mission-track{contain:layout paint;will-change:scroll-position}
+.screen:not(.active){display:none!important;content-visibility:hidden}
+.live-mission-card,.native-case{contain:layout paint style;transition:transform .18s ease,box-shadow .18s ease!important}
+.live-mission-card:hover,.native-case:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

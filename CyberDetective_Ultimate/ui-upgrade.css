@@ -1,0 +1,132 @@
+/* ===== UI UPGRADE (loaded after perf.css) =====
+   Clean themed backdrops, consistent cards, better buttons, smooth transitions. */
+:root{
+  --cd-bg:#040b1a; --cd-card:rgba(8,20,42,.94); --cd-card-2:rgba(12,28,56,.9);
+  --cd-line:rgba(70,200,255,.28); --cd-line-strong:rgba(70,220,255,.6);
+  --cd-cyan:#27e0ff; --cd-blue:#1c8dff; --cd-violet:#8a5cff;
+  --cd-green:#2dffb0; --cd-amber:#ffc23d; --cd-red:#ff4766;
+  --cd-text:#e9f6ff; --cd-muted:#8fb3cf;
+  --cd-radius:16px; --cd-shadow:0 18px 50px rgba(0,0,0,.45);
+}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--cd-text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.section-tag,.kicker{letter-spacing:.04em}
+
+/* --- clean per-screen backdrops (replaces blurry UI-screenshot art) --- */
+.screen:not([data-screen="1"]):not([data-screen="2"]) .panel-art{
+  background-image:
+    radial-gradient(900px 480px at 18% 12%,rgba(39,224,255,.16),transparent 60%),
+    radial-gradient(800px 520px at 88% 92%,rgba(138,92,255,.18),transparent 62%),
+    linear-gradient(rgba(70,200,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(70,200,255,.055) 1px,transparent 1px),
+    linear-gradient(180deg,#050d20,#030814)!important;
+  background-size:auto,auto,44px 44px,44px 44px,auto!important;
+  background-position:0 0,0 0,-1px -1px,-1px -1px,0 0!important;
+  filter:none!important;opacity:1!important}
+.screen[data-screen="5"] .panel-art{background-image:
+    radial-gradient(900px 480px at 50% 0%,rgba(255,194,61,.12),transparent 60%),
+    radial-gradient(700px 420px at 12% 100%,rgba(255,71,102,.14),transparent 62%),
+    linear-gradient(rgba(70,200,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(70,200,255,.05) 1px,transparent 1px),
+    linear-gradient(180deg,#060d20,#030814)!important}
+.screen[data-screen="9"] .panel-art{background-image:
+    radial-gradient(900px 520px at 50% 30%,rgba(45,255,176,.16),transparent 62%),
+    radial-gradient(700px 420px at 85% 95%,rgba(255,194,61,.12),transparent 62%),
+    linear-gradient(rgba(70,200,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(70,200,255,.05) 1px,transparent 1px),
+    linear-gradient(180deg,#05101c,#030814)!important}
+.page-label{display:none!important}   /* removes the "3. RECEIVE A CYBER THREAT" style debug captions */
+
+/* --- main content cards --- */
+.evidence-ui,.decision-ui,.result-ui,.missions-ui,.complete-ui,.game-hud-ui{
+  background:var(--cd-card)!important;border:1px solid var(--cd-line)!important;
+  border-radius:20px!important;box-shadow:var(--cd-shadow),inset 0 1px 0 rgba(255,255,255,.05)!important}
+.message-evidence,.clues,.message-card,.hud-box,.hud-objective{
+  background:var(--cd-card-2)!important;border:1px solid var(--cd-line)!important;border-radius:14px!important}
+.message-evidence h3{font-size:22px}
+.clues>div{padding:10px 4px!important;border-bottom:1px solid rgba(70,200,255,.14)!important}
+.section-tag,.kicker{color:var(--cd-cyan)!important;font-weight:800;font-size:13px}
+
+/* --- buttons --- */
+button{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease;cursor:pointer}
+button:not(.hotspot):hover{transform:translateY(-2px)}
+button:not(.hotspot):active{transform:translateY(0) scale(.98)}
+button.primary,.native-play,.native-3d-link{
+  background:linear-gradient(135deg,#19c3ff,#1f6bff)!important;border:1px solid rgba(160,235,255,.55)!important;
+  color:#fff!important;font-weight:800;letter-spacing:.06em;border-radius:12px!important;
+  box-shadow:0 8px 24px rgba(31,107,255,.38)!important}
+button.primary:hover{box-shadow:0 12px 30px rgba(31,140,255,.55)!important}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cd-cyan)!important;outline-offset:3px;border-radius:10px}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+
+/* --- decision cards --- */
+.decision-cards{gap:22px!important}
+.decision{border-radius:18px!important;transition:transform .18s ease,box-shadow .18s ease!important;min-height:170px}
+.decision:hover{transform:translateY(-6px) scale(1.02)}
+.decision.safe{background:linear-gradient(180deg,rgba(45,255,176,.13),rgba(8,20,42,.95))!important}
+.decision.suspicious{background:linear-gradient(180deg,rgba(255,194,61,.13),rgba(8,20,42,.95))!important}
+.decision.scam{background:linear-gradient(180deg,rgba(255,71,102,.14),rgba(8,20,42,.95))!important}
+.decision.safe:hover{box-shadow:0 14px 36px rgba(45,255,176,.28)!important}
+.decision.suspicious:hover{box-shadow:0 14px 36px rgba(255,194,61,.28)!important}
+.decision.scam:hover{box-shadow:0 14px 36px rgba(255,71,102,.3)!important}
+.decision span{font-size:34px!important}
+.decision b{font-size:20px!important;letter-spacing:.08em}
+
+/* --- result / complete --- */
+.result-head{font-weight:900;letter-spacing:.06em}
+.rewards span,.complete-stats span{background:rgba(39,224,255,.08)!important;border:1px solid var(--cd-line)!important;border-radius:12px!important;padding:10px 16px}
+.complete-symbol{color:var(--cd-green)!important;font-size:72px}
+
+/* --- mission cards (mission select) --- */
+.mission-card{border-radius:14px!important;border:1px solid var(--cd-line)!important;background:var(--cd-card-2)!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;overflow:hidden}
+.mission-card:hover{transform:translateY(-5px);border-color:var(--cd-line-strong)!important;box-shadow:0 14px 34px rgba(39,224,255,.18)}
+.mission-card .thumb{filter:saturate(1.1)}
+
+/* --- top bar + footer --- */
+.top{border-bottom:1px solid var(--cd-line)!important;background:linear-gradient(180deg,rgba(5,14,32,.98),rgba(4,10,24,.94))!important}
+.topstats span{background:rgba(39,224,255,.07);border:1px solid var(--cd-line);border-radius:10px;padding:6px 12px}
+.iconbtn{border-radius:12px!important}
+footer{opacity:.75;font-size:11px;letter-spacing:.08em}
+
+/* --- home fixes --- */
+.agent-presence{display:none!important}  /* robot sprite overlapped the Rank card */
+.live-mission-card{border-radius:14px!important;border:1px solid var(--cd-line)!important}
+.live-mission-card:hover{border-color:var(--cd-line-strong)!important;box-shadow:0 14px 34px rgba(39,224,255,.22)}
+.threat{border-radius:999px!important;font-style:normal;font-weight:800;letter-spacing:.06em}
+
+/* --- smooth screen transition (opacity/transform only = GPU cheap) --- */
+@keyframes cdScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.screen.active:not(.native-home-screen){animation:cdScreenIn .28s ease-out both}
+
+/* --- nicer scrollbars --- */
+*{scrollbar-width:thin;scrollbar-color:#1b6f9b #060f20}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#1b6f9b;border-radius:8px}::-webkit-scrollbar-track{background:#060f20}
+
+/* --- centre the main panels (old offsets were tuned to the removed artwork) --- */
+.evidence-ui,.decision-ui,.result-ui{
+  position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;margin:0!important;max-height:calc(100% - 32px);overflow:auto}
+.evidence-ui{width:min(1180px,92%)!important;padding:26px!important}
+.decision-ui{width:min(1080px,92%)!important;padding:34px 28px!important;text-align:center}
+.result-ui{width:min(860px,92%)!important;padding:30px!important}
+.decision-ui h2{font-size:clamp(26px,3vw,40px)}
+.decision{min-width:200px}
+@media (max-width:760px){
+  .evidence-layout{grid-template-columns:1fr!important}
+  .decision-cards{flex-direction:column}
+  .decision{width:100%}
+}
+
+/* --- home mission cards: restore the actual scene artwork from the Fast reference --- */
+.live-mission-card>img{display:block!important;opacity:1!important;visibility:visible!important;width:100%;height:53%;object-fit:cover;object-position:center 48%;filter:saturate(1.25) contrast(1.06)}
+.live-mission-card::before{content:none!important;display:none!important}
+.live-mission-card>.live-number,.live-mission-card>.live-mission-info{z-index:1;position:relative}
+/* CASE ART RESTORE — distinct image per operation; all existing layout and game logic retained */
+.native-case .case-art{position:relative;isolation:isolate;height:116px;background-size:cover!important;background-position:center 48%!important;background-repeat:no-repeat!important;font-size:0;color:transparent;text-shadow:none;border-bottom:1px solid #35dff5;overflow:hidden}
+.native-case .case-art:after{content:"";position:absolute;inset:0;z-index:-0;background:linear-gradient(180deg,rgba(2,10,25,.04) 25%,rgba(2,10,25,.68) 100%),linear-gradient(110deg,rgba(0,207,255,.12),rgba(3,10,28,.05))}
+.native-case .bank-art{background-image:url("assets/case-art/01-bank-fraud.webp")!important}
+.native-case .telecom-art{background-image:url("assets/case-art/02-otp-scam.webp")!important}
+.native-case .malware-art{background-image:url("assets/case-art/04-phishing.webp")!important}
+.native-case .shopping-art{background-image:url("assets/case-art/05-shopping-scam.webp")!important}
+.native-case .social-art{background-image:url("assets/case-art/06-identity-impersonation.webp")!important}
+.native-case .data-art{background-image:url("assets/case-art/07-public-wifi-data-leak.webp")!important}
+.native-case .ransom-art{background-image:url("assets/case-art/03-malware.webp")!important}
+.native-case .command-art{background-image:url("assets/case-art/08-identity-document-investigation.webp")!important}
+.live-mission-card>img{object-position:center 48%;}
